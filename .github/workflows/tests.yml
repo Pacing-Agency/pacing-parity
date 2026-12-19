@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   test:
-    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-24.04' }}  # box B when CI_RUNNER is set; fallback ubuntu-24.04 because Python 3.9 is not built for ubuntu-latest (26.04); 3.9 is our floor
+    runs-on: ubuntu-24.04  # GitHub-hosted only: this repo is public, so no variable may route it to a self-hosted runner. Not ubuntu-latest: Python 3.9 (our floor) is not built for 26.04.
     # Longest successful run 0.3 min (3 runs only, so 30 as a default), measured 28 Nov 2026.
     timeout-minutes: 30
     strategy:
